@@ -6,7 +6,7 @@
 <title>Abdelrahman Ibrahim Awad · Senior Mobile Engineer</title>
 <meta name="description" content="Senior mobile engineer with 8+ years building Flutter and Android apps used by millions at Vodafone Germany, Vezeeta and Nawy.">
 <meta property="og:title" content="Abdelrahman Ibrahim Awad, Senior Mobile Engineer">
-<meta property="og:description" content="8+ years of Flutter and Android at Vodafone, Vezeeta and Nawy. Apps used by 6M+ people.">
+<meta property="og:description" content="8+ years of Flutter and Android at Vodafone, Vezeeta and Nawy. Apps used by 16M+ people.">
 <meta property="og:image" content="https://abd0ibrahim.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -147,7 +147,16 @@
   .home button:active .ic { transform: scale(.88); }
   .ic img { width: 100%; height: 100%; object-fit: cover; }
   .dock { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 84px; border-radius: 30px; background: rgba(255,255,255,.16); backdrop-filter: blur(10px); display: flex; justify-content: space-around; align-items: center; }
-  .dock a { width: 56px; height: 56px; border-radius: 15px; background: rgba(255,255,255,.9); display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #111; text-decoration: none; }
+  /* Dock apps: brand tiles like real home-screen icons. */
+  .dock a { width: 56px; height: 56px; border-radius: 15px; display: grid; place-items: center; color: #fff; text-decoration: none; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.25), 0 6px 14px -8px rgba(0,0,0,.6); transition: transform .15s; }
+  .dock a:hover { transform: translateY(-3px); }
+  .dock a:active { transform: scale(.88); }
+  .dock a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .dock svg { width: 30px; height: 30px; fill: currentColor; }
+  .dock .li { background: linear-gradient(160deg, #1A7BD6, #0A66C2); }
+  .dock .gh { background: linear-gradient(160deg, #2b2b2b, #0d0d0d); }
+  .dock .cv { background: linear-gradient(160deg, #FF6A4F, var(--red)); }
+  .dock .cv svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .app { position: absolute; inset: 0; z-index: 5; background: #000; transform: scale(.15); opacity: 0; transition: transform .42s cubic-bezier(.2,.8,.2,1), opacity .22s; pointer-events: none; }
   .app.open { transform: scale(1); opacity: 1; pointer-events: auto; }
   .app video { width: 100%; height: 100%; object-fit: cover; }
@@ -264,7 +273,18 @@
   .fields b { display: block; color: var(--ink); font-size: 17px; margin-top: 3px; }
   .pass .stub { border-left: 2px dashed #cfcac0; padding: 30px 26px; display: flex; flex-direction: column; gap: 10px; position: relative; background: var(--ink); color: #fff; }
   .pass .stub h4 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; }
-  .stub .btn { justify-content: center; }
+  /* Contact rows: a brand-coloured icon chip leads each label. */
+  .stub .btn { justify-content: flex-start; text-align: left; padding: 7px 18px 7px 7px; gap: 12px; transition: transform .2s; }
+  .stub .btn:hover { transform: translateX(4px); }
+  .bi { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #fff; background: var(--ink); }
+  .bi .ico { width: 17px; height: 17px; }
+  .mail .bi { background: rgba(255,255,255,.22); }
+  .li .bi { background: #0A66C2; }
+  .gh .bi { background: #181717; }
+  .wa .bi { background: #25D366; }
+  .wa .bi .ico { width: 19px; height: 19px; }
+  .cv .bi { background: var(--red); }
+  .cp .bi { background: #E8E4DA; color: var(--ink); }
   .stub .btn.mail { background: var(--red); color: #fff; }
   .stub .btn.alt { background: #fff; color: #111; }
   .stub .copied { font-size: 13px; color: #3DDC97; min-height: 18px; }
@@ -287,7 +307,11 @@
   .quick p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
   .quick a, .quick button.row { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 12px 14px; border-radius: 12px; background: #F2F0EA; margin-top: 6px; text-decoration: none; font-weight: 700; font-size: 14px; border: 0; cursor: pointer; font-family: inherit; color: var(--ink); }
   .quick a:hover, .quick button.row:hover { background: #E8E4DA; }
-  .quick small { font-weight: 500; color: var(--muted); }
+  .quick small { font-weight: 500; color: var(--muted); margin-left: auto; }
+  .quick a, .quick button.row { justify-content: flex-start; gap: 10px; padding: 8px 14px 8px 8px; }
+  .quick .bi { width: 28px; height: 28px; }
+  .quick .bi .ico { width: 15px; height: 15px; }
+  .quick .mail .bi { background: var(--red); }
 
 
   @media (max-width: 900px) {
@@ -320,8 +344,16 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></symbol>
+  <symbol id="i-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z"/><path d="M14 2.5v5h5"/><path d="M12 11v6.5M9.2 14.8 12 17.6l2.8-2.8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
+</svg>
 <nav class="rail" id="rail" aria-label="Page sections"><span class="fill" id="railFill"></span><ol></ol></nav>
-<header><span>A.I.A</span><nav><a href="#work">Work</a><a href="#apps">Built solo</a><a href="#contact">Contact</a><a href="#stack">Stack</a><a class="cv" href="assets/Abdelrahman_Ibrahim_Awad_CV.pdf" download>CV ↓</a></nav></header>
+<header><span>A.I.A</span><nav><a href="#work">Work</a><a href="#apps">Projects</a><a href="#contact">Contact</a><a href="#stack">Stack</a><a class="cv" href="assets/Abdelrahman_Ibrahim_Awad_CV.pdf" download>CV ↓</a></nav></header>
 
 <!-- ============ dive ============ -->
 <section class="dive" id="top" data-rail="Cairo">
@@ -337,7 +369,7 @@
           <div><dt>Role</dt><dd>Senior Mobile Engineer</dd></div>
           <div><dt>Experience</dt><dd>8+ years</dd></div>
           <div><dt>Shipped for</dt><dd>Vodafone, Vezeeta, Nawy</dd></div>
-          <div><dt>People reached</dt><dd>6M+ users</dd></div>
+          <div><dt>People reached</dt><dd>16M+ users</dd></div>
           <div class="wide"><dt>Education</dt><dd>BSc Informatics &amp; CS, dual degree, Loughborough London + BUE</dd></div>
           <div class="wide hide-sm"><dt>Fluent in</dt><dd>Flutter, Kotlin, Jetpack Compose, Clean Architecture</dd></div>
         </dl>
@@ -365,7 +397,11 @@
             <button onclick="openApp('w')"><span class="ic">💼</span>Career</button>
             <button onclick="openQuick()"><span class="ic">✉️</span>Contact</button>
           </div>
-          <div class="dock"><a href="https://www.linkedin.com/in/abdelrahman-ibrahim">in</a><a href="https://github.com/abd0ibrahim">GH</a><a href="assets/Abdelrahman_Ibrahim_Awad_CV.pdf" download>CV</a></div>
+          <div class="dock">
+            <a class="li" href="https://www.linkedin.com/in/abdelrahman-ibrahim" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45z"/></svg></a>
+            <a class="gh" href="https://github.com/abd0ibrahim" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
+            <a class="cv" href="assets/Abdelrahman_Ibrahim_Awad_CV.pdf" download aria-label="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z"/><path d="M14 2.5v5h5"/><path d="M12 11v6.5M9.2 14.8 12 17.6l2.8-2.8"/></svg></a>
+          </div>
 
           <div class="app" id="app-k" role="dialog" aria-label="Khoroga promo">
             <video src="assets/khoroga-hook.mp4" muted loop playsinline preload="none"></video>
@@ -446,26 +482,26 @@
   </article>
 
   <article class="role">
-    <div class="when"><b>02/2018 – 12/2019</b>Smart Village, Cairo<br>Telecom, Germany</div>
+    <div class="when"><b>02/2018 – 12/2019</b>Smart Village, Cairo<br>Telecom, Germany, 10M+ users</div>
     <div>
       <h3>Vodafone</h3>
       <div class="title">Software Engineer, Android, on Mein Vodafone for Germany.</div>
       <ul>
-        <li>Shipped 12+ production releases for millions of DSL and mobile customers, in a team spread across countries.</li>
+        <li>Shipped 12+ production releases to Mein Vodafone's 10M+ DSL and mobile customers, in a team spread across countries.</li>
         <li>Built in-app <strong>eSIM activation</strong>, one of the first self-service eSIM flows, when phones were only starting to support eSIM.</li>
         <li>Built GDPR consent and data controls across the app for EU markets.</li>
       </ul>
       <div class="apps">Mein Vodafone: <a href="https://play.google.com/store/apps/details?id=com.appseleration.android.selfcare">Google Play</a></div>
       <div class="chips"><span>Java</span><span>Kotlin</span><span>RxJava</span><span>Dagger</span></div>
     </div>
-    <div class="stat"><div class="n">12+</div><div class="l">production releases</div></div>
+    <div class="stat"><div class="n">12+</div><div class="l">production releases</div><div class="n2">10M+</div><div class="l">users</div></div>
   </article>
-  <button class="next sec-next" data-to="#apps" data-ring="NEXT · BUILT SOLO · NEXT · BUILT SOLO ·" aria-label="Next: Built solo"></button>
+  <button class="next sec-next" data-to="#apps" data-ring="NEXT · PROJECTS · NEXT · PROJECTS ·" aria-label="Next: Projects"></button>
 </section>
 
-<!-- ============ built solo ============ -->
-<section class="sec solo has-next" id="apps" data-rail="Built solo">
-  <h2>Built<br>solo</h2>
+<!-- ============ projects ============ -->
+<section class="sec solo has-next" id="apps" data-rail="Projects">
+  <h2>Projects</h2>
   <p class="solo-lead">Apps I take from idea to store on my own: product design, mobile app, backend, integrations, release and maintenance. Both are live on Google Play.</p>
   <button class="next sec-next" data-to="#khoroga" data-ring="NEXT · KHOROGA · NEXT · KHOROGA ·" aria-label="Next: Khoroga"></button>
 </section>
@@ -568,11 +604,12 @@
     </div>
     <div class="stub">
       <h4>Get in touch</h4>
-      <a class="btn mail" href="mailto:AbdelrahmanIbrahimAwad@gmail.com">Email me</a>
-      <a class="btn alt" href="https://www.linkedin.com/in/abdelrahman-ibrahim">LinkedIn</a>
-      <a class="btn alt" href="https://wa.me/201018175680">WhatsApp</a>
-      <a class="btn alt" href="assets/Abdelrahman_Ibrahim_Awad_CV.pdf" download>Download CV (PDF)</a>
-      <button class="btn alt" onclick="copyMail(this.nextElementSibling)">Copy email address</button>
+      <a class="btn mail" href="mailto:AbdelrahmanIbrahimAwad@gmail.com"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>Email me</a>
+      <a class="btn alt li" href="https://www.linkedin.com/in/abdelrahman-ibrahim" target="_blank" rel="noopener"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-li"/></svg></span>LinkedIn</a>
+      <a class="btn alt gh" href="https://github.com/abd0ibrahim" target="_blank" rel="noopener"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg></span>GitHub</a>
+      <a class="btn alt wa" href="https://wa.me/201018175680" target="_blank" rel="noopener"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span>WhatsApp</a>
+      <a class="btn alt cv" href="assets/Abdelrahman_Ibrahim_Awad_CV.pdf" download><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-cv"/></svg></span>Download CV</a>
+      <button class="btn alt cp" onclick="copyMail(this.nextElementSibling)"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></span>Copy email</button>
       <div class="copied" aria-live="polite"></div>
       <div class="barcode" aria-hidden="true"></div>
     </div>
@@ -615,11 +652,12 @@
 <div class="quick" id="quick" role="dialog" aria-label="Quick contact">
   <h4>Let's talk</h4>
   <p>Open to senior mobile roles, remote or with relocation.</p>
-  <a href="mailto:AbdelrahmanIbrahimAwad@gmail.com">Email <small>Opens your mail app</small></a>
-  <a href="https://www.linkedin.com/in/abdelrahman-ibrahim">LinkedIn <small>abdelrahman-ibrahim</small></a>
-  <a href="https://wa.me/201018175680">WhatsApp <small>+20 101 817 5680</small></a>
-  <a href="assets/Abdelrahman_Ibrahim_Awad_CV.pdf" download>CV <small>Download PDF</small></a>
-  <button class="row" onclick="copyMail(this.querySelector('small'))">Copy email <small>Copy</small></button>
+  <a class="mail" href="mailto:AbdelrahmanIbrahimAwad@gmail.com"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>Email <small>Opens your mail app</small></a>
+  <a class="li" href="https://www.linkedin.com/in/abdelrahman-ibrahim" target="_blank" rel="noopener"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-li"/></svg></span>LinkedIn <small>abdelrahman-ibrahim</small></a>
+  <a class="gh" href="https://github.com/abd0ibrahim" target="_blank" rel="noopener"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg></span>GitHub <small>abd0ibrahim</small></a>
+  <a class="wa" href="https://wa.me/201018175680" target="_blank" rel="noopener"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span>WhatsApp <small>+20 101 817 5680</small></a>
+  <a class="cv" href="assets/Abdelrahman_Ibrahim_Awad_CV.pdf" download><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-cv"/></svg></span>CV <small>Download PDF</small></a>
+  <button class="row cp" onclick="copyMail(this.querySelector('small'))"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></span>Copy email <small>Copy</small></button>
 </div>
 
 <dialog class="lb" id="lb"><button class="btn light" onclick="closeFull()">Close</button><video controls playsinline></video></dialog>
