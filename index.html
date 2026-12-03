@@ -380,7 +380,7 @@
     <canvas id="globe"></canvas>
     <div class="name" id="name"><b>ABDELRAHMAN</b><span>IBRAHIM AWAD</span></div>
     <div class="intro" id="intro">
-      <div class="pp-top"><span>Passport, engineering</span><span class="open">Open to remote or relocation</span></div>
+      <div class="pp-top"><span>Passport, engineering</span><span class="open">Remote or on-site, worldwide</span></div>
       <div class="pp-body">
         <div class="pp-photo"><img src="assets/photo-pro.jpg" alt="Abdelrahman Ibrahim Awad"><span class="stamp" aria-hidden="true">MOBILE<br>EXPERT<small>APPROVED</small></span></div>
         <dl class="pp-fields">
@@ -608,7 +608,7 @@
   <h2>Let's<br>talk</h2>
   <div class="pass">
     <div class="main">
-      <div class="airline"><span>Boarding pass</span><span>Open to remote or relocation</span></div>
+      <div class="airline"><span>Boarding pass</span><span>Remote or on-site, worldwide</span></div>
       <div class="route">
         <div class="code">CAI<small>Cairo, Egypt</small></div>
         <div class="line" aria-hidden="true"></div>
@@ -640,7 +640,7 @@
 <section class="sec stack has-next" id="stack" data-rail="Stack">
   <h2>What I<br>work with</h2>
   <div class="board" id="board">
-    <div class="top">Departures: my toolbox<small><i></i>Now boarding: senior mobile roles</small></div>
+    <div class="top">Departures: my toolbox<small><i></i>Now boarding: new mobile projects</small></div>
     <table>
       <thead><tr><th>Code</th><th>Area</th><th>Tools</th><th>Status</th></tr></thead>
       <tbody>
@@ -666,11 +666,11 @@
 <!-- always-visible contact -->
 <button class="fly" id="fly" onclick="openQuick()" aria-expanded="false" aria-controls="quick">
   <span class="av"><img src="assets/photo-pro.jpg" alt=""></span>
-  <span><b>Hire me</b><small id="flyTime">Available · Cairo</small></span>
+  <span><b>Let's talk</b><small id="flyTime">Cairo</small></span>
 </button>
 <div class="quick" id="quick" role="dialog" aria-label="Quick contact">
   <h4>Let's talk</h4>
-  <p>Open to senior mobile roles, remote or with relocation.</p>
+  <p>Mobile architecture, product builds and team leadership. Remote or on-site.</p>
   <a class="mail" href="mailto:AbdelrahmanIbrahimAwad@gmail.com"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>Email <small>Opens your mail app</small></a>
   <a class="li" href="https://www.linkedin.com/in/abdelrahman-ibrahim" target="_blank" rel="noopener"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-li"/></svg></span>LinkedIn <small>abdelrahman-ibrahim</small></a>
   <a class="gh" href="https://github.com/abd0ibrahim" target="_blank" rel="noopener"><span class="bi"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg></span>GitHub <small>abd0ibrahim</small></a>
@@ -703,7 +703,7 @@
   async function copyMail(out) { try { await navigator.clipboard.writeText(EMAIL); out.textContent = 'Copied'; } catch { out.textContent = EMAIL; } setTimeout(() => out.textContent = out.classList.contains('copied') ? '' : 'Copy', 2000); }
   function cairoTime() {
     const t = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }).format(new Date());
-    document.getElementById('flyTime').textContent = `Available · ${t} in Cairo`;
+    document.getElementById('flyTime').textContent = `${t} in Cairo · replies within a day`;
     document.getElementById('clock').firstChild.textContent = t;
   }
   cairoTime(); setInterval(cairoTime, 30000);
